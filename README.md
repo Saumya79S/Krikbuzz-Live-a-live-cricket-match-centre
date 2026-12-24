@@ -12,6 +12,8 @@
 
 Krikbuzz Live is an end-to-end, mobile-first cricket match centre engineered for low-latency live broadcasts. It pairs a horizontally scaled WebSocket ingestion pipeline with asynchronous Gemini-powered commentary, hallucination-proof match Q&A, live over-by-over predictions, automated chat moderation, and an offline-resilient Progressive Web App (PWA).
 
+See [ROADMAP.md](./ROADMAP.md) for the incremental delivery milestones.
+
 ---
 
 ## Core Capabilities

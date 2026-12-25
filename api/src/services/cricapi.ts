@@ -37,6 +37,45 @@ interface CricApiMatch {
   matchEnded?: boolean;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isCricApiScore(value: unknown): value is CricApiScore {
+  if (!isRecord(value)) return false;
+  return (
+    (value.r === undefined || typeof value.r === 'number') &&
+    (value.w === undefined || typeof value.w === 'number') &&
+    (value.o === undefined || typeof value.o === 'number') &&
+    (value.inning === undefined || typeof value.inning === 'string')
+  );
+}
+
+function isCricApiTeamInfo(value: unknown): value is CricApiTeamInfo {
+  if (!isRecord(value)) return false;
+  return (
+    (value.name === undefined || typeof value.name === 'string') &&
+    (value.shortname === undefined || typeof value.shortname === 'string') &&
+    (value.img === undefined || typeof value.img === 'string')
+  );
+}
+
+function isCricApiMatch(value: unknown): value is CricApiMatch {
+  if (!isRecord(value)) return false;
+  const stringFields = ['id', 'name', 'matchType', 'status', 'venue'];
+
+  return (
+    stringFields.every((field) => value[field] === undefined || typeof value[field] === 'string') &&
+    (value.teams === undefined ||
+      (Array.isArray(value.teams) && value.teams.every((team) => typeof team === 'string'))) &&
+    (value.teamInfo === undefined ||
+      (Array.isArray(value.teamInfo) && value.teamInfo.every(isCricApiTeamInfo))) &&
+    (value.score === undefined || (Array.isArray(value.score) && value.score.every(isCricApiScore))) &&
+    (value.matchStarted === undefined || typeof value.matchStarted === 'boolean') &&
+    (value.matchEnded === undefined || typeof value.matchEnded === 'boolean')
+  );
+}
+
 export const quota = new QuotaGuard();
 
 let cache: LiveMatchSummary[] = [];
@@ -183,13 +222,14 @@ export async function pollLiveMatches(fetchImpl: typeof fetch = fetch): Promise<
     const url = `${config.cricapiBaseUrl}/currentMatches?apikey=${encodeURIComponent(config.cricapiKey)}&offset=0`;
     const res = await fetchImpl(url, { signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = (await res.json()) as { status?: string; data?: CricApiMatch[]; info?: { hits?: number } };
+    const body = (await res.json()) as { status?: string; data?: unknown; info?: { hits?: number } };
     if (body.status === 'failure' || !Array.isArray(body.data)) {
       throw new Error('Provider returned a failure status');
     }
     const now = new Date();
     const order: Record<LiveMatchSummary['state'], number> = { live: 0, upcoming: 1, ended: 2 };
     const live = body.data
+      .filter(isCricApiMatch)
       .map((m) => toSummary(m, now))
       .filter((m): m is LiveMatchSummary => m !== null)
       .sort((a, b) => order[a.state] - order[b.state])

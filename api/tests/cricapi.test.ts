@@ -99,6 +99,24 @@ describe('CricAPI live feed with auto-fallback', () => {
     expect(liveMatches()).toHaveLength(1);
   });
 
+  it('skips malformed match records without dropping valid results', async () => {
+    config.cricapiKey = 'test-key';
+    const matches = await pollLiveMatches(
+      fakeFetch({
+        status: 'success',
+        data: [
+          null,
+          { id: 'bad-teams', teams: 'India vs Australia' },
+          { id: 'valid', teams: ['India', 'Australia'] },
+        ],
+      }),
+    );
+
+    expect(matches.map((match) => match.id)).toEqual(['cricapi-valid']);
+    expect(quotaSnapshot().mode).toBe('live_api');
+    expect(quotaSnapshot().lastError).toBeNull();
+  });
+
   it('maps a raw record to a summary', () => {
     const summary = toSummary({
       id: 'm1',

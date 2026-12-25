@@ -120,6 +120,8 @@ describe('CricAPI live feed with auto-fallback', () => {
           { id: 'bad-teams', teams: 'India vs Australia' },
           { id: 'bad-team-info', teamInfo: [{ name: 42 }] },
           { id: 'bad-score', score: [{ r: '142' }] },
+          { id: 'infinite-score', score: [{ r: Number.POSITIVE_INFINITY }] },
+          { id: 'invalid-wickets', score: [{ r: 42, w: 11 }] },
           { id: 'valid', teams: ['India', 'Australia'] },
         ],
       }),

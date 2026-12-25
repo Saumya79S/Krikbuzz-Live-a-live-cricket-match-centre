@@ -44,9 +44,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isCricApiScore(value: unknown): value is CricApiScore {
   if (!isRecord(value)) return false;
   return (
-    (value.r === undefined || typeof value.r === 'number') &&
-    (value.w === undefined || typeof value.w === 'number') &&
-    (value.o === undefined || typeof value.o === 'number') &&
+    (value.r === undefined ||
+      (typeof value.r === 'number' && Number.isSafeInteger(value.r) && value.r >= 0)) &&
+    (value.w === undefined ||
+      (typeof value.w === 'number' && Number.isInteger(value.w) && value.w >= 0 && value.w <= 10)) &&
+    (value.o === undefined || (typeof value.o === 'number' && Number.isFinite(value.o) && value.o >= 0)) &&
     (value.inning === undefined || typeof value.inning === 'string')
   );
 }

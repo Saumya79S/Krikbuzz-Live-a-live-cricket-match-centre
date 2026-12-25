@@ -313,6 +313,11 @@ export function advanceInnings(state: MatchState): void {
  * canonical ball event that is persisted and broadcast.
  */
 export function deliver(current: MatchState, input: DeliveryInput): DeliveryResult {
+  const roundedRuns = Math.round(input.runs);
+  if (!Number.isSafeInteger(roundedRuns)) {
+    throw new RangeError('Delivery runs must round to a safe integer');
+  }
+
   const state: MatchState = structuredClone(current);
   const ing = state.innings;
   const striker = ing.batters[ing.striker];
@@ -327,7 +332,7 @@ export function deliver(current: MatchState, input: DeliveryInput): DeliveryResu
   const isLegBye = input.extraType === 'LEG_BYE';
   const isLegal = !isWide && !isNoBall;
 
-  const rawRuns = Math.max(0, Math.round(input.runs));
+  const rawRuns = Math.max(0, roundedRuns);
   let batRuns = 0;
   let extraRuns = 0;
   if (isWide) extraRuns = Math.max(1, rawRuns);

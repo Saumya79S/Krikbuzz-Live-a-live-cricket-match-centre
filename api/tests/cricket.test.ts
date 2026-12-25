@@ -57,6 +57,15 @@ const bye: DeliveryInput = { runs: 1, extraType: 'BYE', wicketType: null };
 const legBye: DeliveryInput = { runs: 1, extraType: 'LEG_BYE', wicketType: null };
 
 describe('cricket math', () => {
+  it('rejects non-finite or unsafe delivery runs before corrupting match state', () => {
+    const state = createDemoMatchState();
+    for (const runs of [Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(() => deliver(state, { runs, extraType: null, wicketType: null })).toThrow(RangeError);
+    }
+    expect(state.seq).toBe(0);
+    expect(state.innings.runs).toBe(0);
+  });
+
   it('formats overs from legal balls only', () => {
     expect(oversString(0)).toBe('0.0');
     expect(oversString(6)).toBe('1.0');

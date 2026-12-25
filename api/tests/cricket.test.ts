@@ -95,6 +95,14 @@ describe('cricket math', () => {
     expect(ing.currentOverBalls[0].label).toBe('WD');
   });
 
+  it('rotates strike on wides according to completed-run parity', () => {
+    const twoRunWide = { runs: 2, extraType: 'WIDE', wicketType: null } satisfies DeliveryInput;
+    const threeRunWide = { runs: 3, extraType: 'WIDE', wicketType: null } satisfies DeliveryInput;
+
+    expect(apply(createDemoMatchState(), [twoRunWide]).state.innings.striker).toBe(1);
+    expect(apply(createDemoMatchState(), [threeRunWide]).state.innings.striker).toBe(0);
+  });
+
   it('no-balls add a penalty and bat runs without advancing the over', () => {
     const { state, last } = apply(createDemoMatchState(), [noBall]);
     const ing = state.innings;

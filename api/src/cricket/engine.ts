@@ -391,7 +391,7 @@ export function deliver(current: MatchState, input: DeliveryInput): DeliveryResu
     const t = ing.striker;
     ing.striker = ing.nonStriker;
     ing.nonStriker = t;
-  } else if (isWide && extraRuns > 1) {
+  } else if (isWide && extraRuns % 2 === 0) {
     const t = ing.striker;
     ing.striker = ing.nonStriker;
     ing.nonStriker = t;

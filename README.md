@@ -129,6 +129,13 @@ Configure environment variables in `.env` (see `.env.example` for defaults):
 | **Live Feed (Optional)** | `CRICAPI_KEY`, `CRICAPI_POLL_MS`, `CRICAPI_DAILY_LIMIT`, `CRICAPI_BUFFER` | External match polling with daily quota guard |
 | **Simulator & Web** | `SIM_ENABLED`, `SIM_INTERVAL_MS`, `MATCH_ID`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL` | T20 simulator cadence and frontend gateway URLs |
 
+### Safe Environment Setup
+
+- Treat values in `.env.example` as local-development defaults only. Copy the file to `.env` and replace any sample credentials before deploying.
+- Keep real credentials in `.env` locally or in your deployment platform's secret manager. `.env` is gitignored; do not commit it or paste secret values into documentation or issue reports.
+- `NEXT_PUBLIC_*` variables are included in browser-visible code. Use them only for public configuration such as API URLs or a public OAuth client ID—never for tokens, passwords, or private API keys.
+- Production must use a unique, high-entropy `JWT_SECRET` and a non-default `ADMIN_PASSWORD`. Rotate credentials immediately if they were ever committed or shared.
+
 ### External Live Feed & Quota Protection (CricAPI)
 The built-in `demo` match always runs locally so testing and demos never depend on third-party uptime. When `CRICAPI_KEY` is configured, the backend polls live fixtures every `CRICAPI_POLL_MS` (default `300s`) and appends them to `GET /api/matches`.
 

@@ -170,6 +170,25 @@ describe('CricAPI live feed with auto-fallback', () => {
     expect(quotaSnapshot().mode).toBe('simulator_fallback');
   });
 
+  it('keeps live matches ahead of completed matches when applying the feed cap', async () => {
+    config.cricapiKey = 'test-key';
+    const data = [
+      ...Array.from({ length: 31 }, (_, index) => ({
+        id: `ended-${index}`,
+        matchStarted: true,
+        matchEnded: true,
+      })),
+      { id: 'live-priority', matchStarted: true, matchEnded: false },
+    ];
+
+    const matches = await pollLiveMatches(fakeFetch({ status: 'success', data }));
+
+    expect(matches).toHaveLength(30);
+    expect(matches[0]).toMatchObject({ id: 'cricapi-live-priority', state: 'live' });
+    expect(matches.some((match) => match.state === 'live')).toBe(true);
+    expect(matches.every((match, index) => index === 0 || match.state === 'ended')).toBe(true);
+  });
+
   it('skips malformed match records without dropping valid results', async () => {
     config.cricapiKey = 'test-key';
     const matches = await pollLiveMatches(

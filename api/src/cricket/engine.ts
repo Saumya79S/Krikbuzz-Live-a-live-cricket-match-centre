@@ -301,7 +301,7 @@ export function advanceInnings(state: MatchState): void {
     state.inningsNumber = 2;
     state.innings = createInnings(2, finished.bowlingTeam, finished.battingTeam, finished.runs + 1);
   } else {
-    state.completedInnings = [...state.completedInnings, finished].slice(-4);
+    state.completedInnings = [...state.completedInnings, ...(state.firstInnings ? [state.firstInnings] : []), finished].slice(-4);
     state.firstInnings = null;
     state.inningsNumber = 1;
     state.innings = createInnings(1, 'India', 'Australia');

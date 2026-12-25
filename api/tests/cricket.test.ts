@@ -184,6 +184,21 @@ describe('cricket math', () => {
     expect(state.innings.target).toBe(121);
   });
 
+  it('retains both completed innings when a chase resets the match without resetting seq', () => {
+    const wicket: DeliveryInput = { runs: 0, extraType: null, wicketType: 'bowled' };
+    const { state, rows } = apply(createDemoMatchState(), [...Array.from({ length: 10 }, () => wicket), single, dot]);
+
+    expect(rows.map((row) => row.seq)).toEqual(Array.from({ length: 12 }, (_, index) => index + 1));
+    expect(rows[10].innings).toBe(2);
+    expect(rows[11].innings).toBe(1);
+    expect(state.inningsNumber).toBe(1);
+    expect(state.seq).toBe(12);
+    expect(state.completedInnings).toHaveLength(2);
+    expect(state.completedInnings.map((innings) => innings.number)).toEqual([1, 2]);
+    expect(state.completedInnings.map((innings) => innings.runs)).toEqual([0, 1]);
+    expect(state.completedInnings.every((innings) => innings.closed)).toBe(true);
+  });
+
   it('reports the current over index used for predictions', () => {
     const base = createDemoMatchState();
     expect(currentOver(base.innings)).toBe(0);

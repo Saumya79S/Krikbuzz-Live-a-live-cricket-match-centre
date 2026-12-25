@@ -31,4 +31,10 @@ describe('environment configuration', () => {
 
     await expect(import('../src/config')).rejects.toThrow(/JWT_SECRET:[\s\S]*ADMIN_PASSWORD:/);
   });
+
+  it('rejects insecure HTTP CricAPI endpoints', async () => {
+    vi.stubEnv('CRICAPI_BASE_URL', 'http://api.cricapi.com/v1');
+
+    await expect(import('../src/config')).rejects.toThrow(/CRICAPI_BASE_URL: must use HTTPS/);
+  });
 });

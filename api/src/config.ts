@@ -46,7 +46,11 @@ const envSchema = z
     SIM_INTERVAL_MS: numberEnv(3000, 1),
     MATCH_ID: z.string().min(1).default('demo'),
     CRICAPI_KEY: z.string().default(''),
-    CRICAPI_BASE_URL: z.string().url().default('https://api.cricapi.com/v1'),
+    CRICAPI_BASE_URL: z
+      .string()
+      .url()
+      .refine((value) => new URL(value).protocol === 'https:', 'must use HTTPS')
+      .default('https://api.cricapi.com/v1'),
     CRICAPI_TIMEOUT_MS: numberEnv(6000, 1),
     CRICAPI_POLL_MS: numberEnv(300_000, 1),
     CRICAPI_DAILY_LIMIT: numberEnv(100, 1),

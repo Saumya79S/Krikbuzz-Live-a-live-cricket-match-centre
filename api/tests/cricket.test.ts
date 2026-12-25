@@ -151,6 +151,17 @@ describe('cricket math', () => {
     expect(last.ball.scoreboard).toMatchObject({ runs: 4, wickets: 1, overs: '0.2' });
   });
 
+  it('records run-outs without a bowler credit on regular balls, byes, or leg-byes', () => {
+    for (const extraType of [null, 'BYE', 'LEG_BYE'] as const) {
+      const wicket: DeliveryInput = { runs: extraType ? 1 : 0, extraType, wicketType: 'run out' };
+      const { state, last } = apply(createDemoMatchState(), [wicket]);
+
+      expect(state.innings.batters[0].dismissal).toBe('run out');
+      expect(state.innings.bowlers[0].wickets).toBe(0);
+      expect(last.ball.wicketType).toBe('run out');
+    }
+  });
+
   it('ends the innings at 10 wickets and starts the second innings with a target', () => {
     const wicket: DeliveryInput = { runs: 0, extraType: null, wicketType: 'bowled' };
     const inputs = Array.from({ length: 10 }, () => wicket);

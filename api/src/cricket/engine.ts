@@ -362,9 +362,10 @@ export function deliver(current: MatchState, input: DeliveryInput): DeliveryResu
 
   const wicketType = input.wicketType;
   if (wicketType) {
+    const isRunOut = wicketType.trim().toLowerCase() === 'run out';
     striker.out = true;
-    striker.dismissal = `${wicketType} ${isBye || isLegBye ? 'run out' : `b ${bowler.name}`}`.trim();
-    if (wicketType !== 'run out') bowler.wickets += 1;
+    striker.dismissal = isRunOut ? 'run out' : `${wicketType} b ${bowler.name}`;
+    if (!isRunOut) bowler.wickets += 1;
     ing.wickets += 1;
     ing.fow.push({
       wicket: ing.wickets,

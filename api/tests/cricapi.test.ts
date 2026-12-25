@@ -66,6 +66,17 @@ describe('CricAPI live feed with auto-fallback', () => {
     expect(quotaSnapshot().lastError).toContain('HTTP 500');
   });
 
+  it('reports a stable fallback reason when the fetch rejects with a non-Error value', async () => {
+    config.cricapiKey = 'test-key';
+    const fetchImpl = vi.fn(async () => {
+      throw null;
+    }) as unknown as typeof fetch;
+
+    expect(await pollLiveMatches(fetchImpl)).toEqual([]);
+    expect(quotaSnapshot().lastError).toBe('Unknown error');
+    expect(quotaSnapshot().reason).toBe('CricAPI error: Unknown error');
+  });
+
   it('caches live matches and switches back to live mode on success', async () => {
     config.cricapiKey = 'test-key';
     const body = {

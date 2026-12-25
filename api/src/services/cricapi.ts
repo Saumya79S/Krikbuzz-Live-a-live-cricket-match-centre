@@ -242,7 +242,7 @@ export async function pollLiveMatches(fetchImpl: typeof fetch = fetch): Promise<
     console.log(`[cricapi] synced ${live.length} live matches (${quota.usedCount}/${config.cricapiDailyLimit} today)`);
     return cache;
   } catch (error) {
-    lastError = (error as Error).message;
+    lastError = error instanceof Error && error.message ? error.message : 'Unknown error';
     quota.activateFallback(`CricAPI error: ${lastError}`);
     await persistQuota(quota.snapshot());
     console.warn('[cricapi] poll failed, staying on simulator:', lastError);

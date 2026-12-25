@@ -77,6 +77,34 @@ describe('CricAPI live feed with auto-fallback', () => {
     expect(quotaSnapshot().reason).toBe('CricAPI error: Unknown error');
   });
 
+  it('aborts timed-out polls and preserves simulator fallback', async () => {
+    config.cricapiKey = 'test-key';
+    const timeoutMs = config.cricapiTimeoutMs;
+    config.cricapiTimeoutMs = 100;
+    let signal: AbortSignal | undefined;
+    const fetchImpl = vi.fn(
+      (_input: string, init?: { signal?: AbortSignal }) =>
+        new Promise<never>((_resolve, reject) => {
+          signal = init?.signal;
+          signal?.addEventListener('abort', () => reject(new Error('request aborted')), { once: true });
+        }),
+    ) as unknown as typeof fetch;
+
+    vi.useFakeTimers();
+    try {
+      const request = pollLiveMatches(fetchImpl);
+      await vi.advanceTimersByTimeAsync(timeoutMs);
+
+      expect(await request).toEqual([]);
+      expect(signal?.aborted).toBe(true);
+      expect(quotaSnapshot().mode).toBe('simulator_fallback');
+      expect(quotaSnapshot().lastError).toContain('request aborted');
+    } finally {
+      config.cricapiTimeoutMs = timeoutMs;
+      vi.useRealTimers();
+    }
+  });
+
   it('caches live matches and switches back to live mode on success', async () => {
     config.cricapiKey = 'test-key';
     const body = {

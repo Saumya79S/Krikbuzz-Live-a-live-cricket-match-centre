@@ -69,6 +69,13 @@ const envSchema = z
     }
 
     if (env.NODE_ENV === 'production') {
+      if (!env.MONGODB_URI || env.DB_MODE === 'memory') {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['DB_MODE'],
+          message: 'must use MongoDB in production to persist application data',
+        });
+      }
       if (env.JWT_SECRET === 'krikbuzz-dev-secret-change-me' || env.JWT_SECRET.length < 32) {
         context.addIssue({
           code: z.ZodIssueCode.custom,

@@ -138,6 +138,23 @@ describe('CricAPI live feed with auto-fallback', () => {
     expect(liveMatches()).toHaveLength(1);
   });
 
+  it('keeps the last good match snapshot when a later poll fails', async () => {
+    config.cricapiKey = 'test-key';
+    const initial = await pollLiveMatches(
+      fakeFetch({
+        status: 'success',
+        data: [{ id: 'cached', name: 'India vs Australia', teams: ['India', 'Australia'] }],
+      }),
+    );
+
+    const fallback = await pollLiveMatches(fakeFetch({ status: 'failure' }));
+
+    expect(initial.map((match) => match.id)).toEqual(['cricapi-cached']);
+    expect(fallback).toEqual(initial);
+    expect(liveMatches()).toEqual(initial);
+    expect(quotaSnapshot().mode).toBe('simulator_fallback');
+  });
+
   it('skips malformed match records without dropping valid results', async () => {
     config.cricapiKey = 'test-key';
     const matches = await pollLiveMatches(

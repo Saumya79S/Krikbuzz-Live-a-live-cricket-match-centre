@@ -27,6 +27,7 @@ interface Props {
   liveCount: number;
   onSignIn: () => void;
   onLogout: () => void;
+  mobile?: boolean;
 }
 
 interface Item {
@@ -36,7 +37,7 @@ interface Item {
   badge?: number;
 }
 
-export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogout }: Props) {
+export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogout, mobile = false }: Props) {
   const pathname = usePathname();
   const [search, setSearch] = useState('');
 
@@ -77,8 +78,8 @@ export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogo
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-50 hidden flex-col border-r border-white/[0.07] bg-surface/80 backdrop-blur-xl transition-[width] duration-200 lg:flex ${
-        collapsed ? 'w-[72px]' : 'w-64'
+      className={`${mobile ? 'relative z-auto flex h-full w-full' : 'fixed inset-y-0 left-0 z-50 hidden lg:flex'} flex-col border-r border-white/[0.07] bg-surface/80 backdrop-blur-xl ${
+        mobile ? '' : `transition-[width] duration-200 ${collapsed ? 'w-[72px]' : 'w-64'}`
       }`}
       aria-label="Main navigation"
     >
@@ -179,17 +180,19 @@ export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogo
             {!collapsed && 'Guest viewer · Sign in'}
           </button>
         )}
-        <button
-          type="button"
-          onClick={onToggle}
-          className={`mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-muted transition hover:bg-white/[0.05] hover:text-ink ${
-            collapsed ? 'justify-center' : ''
-          }`}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-          {!collapsed && 'Collapse sidebar'}
-        </button>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onToggle}
+            className={`mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-muted transition hover:bg-white/[0.05] hover:text-ink ${
+              collapsed ? 'justify-center' : ''
+            }`}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            {!collapsed && 'Collapse sidebar'}
+          </button>
+        )}
       </div>
     </aside>
   );

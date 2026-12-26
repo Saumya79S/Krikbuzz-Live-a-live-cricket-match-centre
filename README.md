@@ -10,6 +10,8 @@
 ![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?logo=google&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
+**Live demo:** [Krikbuzz Live](https://krikbuzz-live-a-live-cricket-match-dun.vercel.app)
+
 Krikbuzz Live is an end-to-end, mobile-first cricket match centre engineered for low-latency live broadcasts. It pairs a horizontally scaled WebSocket ingestion pipeline with asynchronous Gemini-powered commentary, hallucination-proof match Q&A, live over-by-over predictions, automated chat moderation, and an offline-resilient Progressive Web App (PWA).
 
 See [ROADMAP.md](./ROADMAP.md) for the incremental delivery milestones.

@@ -5,10 +5,10 @@ This guide puts the app on public URLs so judges can run the 50-client test agai
 Topology in production:
 
 ```
-Browser ── https://krikbuzz-web.vercel.app ──► Vercel (Next.js)
+Browser ── https://krikbuzz-live-a-live-cricket-match-dun.vercel.app ──► Vercel (Next.js)
    │
-   ├── REST  ──► https://<api-host> ──► API container ──► MongoDB Atlas
-   └── WS    ──► wss://<api-host>/ws ─► API container ──► Redis (managed)
+   ├── REST  ──► https://krikbuzz-api-xd3v.onrender.com ──► API container ──► MongoDB
+   └── WS    ──► wss://krikbuzz-api-xd3v.onrender.com/ws ─► API container ──► Redis (managed)
 ```
 
 The API can run as one container or two. With two containers and Redis, every node runs the simulator, and the Redis lock `kb:ingest:demo` lets exactly one node deliver each ball. Redis Pub/Sub carries each event to both nodes, so all WebSocket clients see the same ball.
@@ -35,22 +35,22 @@ Nginx proxies `/ws` with `proxy_http_version 1.1`, `Upgrade`, `Connection "upgra
 
 ---
 
-## 2. Deploy the API + MongoDB + Redis (Railway)
+## 2. Deploy the API (Render, current production)
 
-Railway gives always-on containers and managed MongoDB/Redis on the same private network.
+The production API is the `krikbuzz-api` Render Web Service, built with `api/Dockerfile`.
 
-1. Create a Railway project from this repository. Set the **root directory** to `api`. Railway detects `api/Dockerfile`.
-2. Click **New → Database → MongoDB**, then **New → Database → Redis**.
-3. Open the API service → **Variables**:
+1. In Render, create a **Web Service** from this repository and set the **Root Directory** to `api`; use the Docker runtime.
+2. Open the service → **Environment** and configure:
 
    | Variable | Value |
    | --- | --- |
-   | `MONGODB_URI` | `${{MongoDB.MONGO_URL}}` (reference the MongoDB service) |
-   | `REDIS_URL` | `${{Redis.REDIS_URL}}` |
+   | `MONGODB_URI` | MongoDB connection string |
+   | `REDIS_URL` | Managed Redis connection string |
    | `DB_MODE` | `mongo` |
    | `JWT_SECRET` | a long random string |
    | `ADMIN_EMAIL` | `admin@krikbuzz.live` |
    | `ADMIN_PASSWORD` | A unique password for this deployment |
+   | `GOOGLE_CLIENT_ID` | The Google OAuth 2.0 Web client ID used by the frontend |
    | `GEMINI_API_KEY` | your Google AI Studio key (optional; fallbacks work without it) |
    | `GEMINI_MODEL` | `gemini-2.5-flash` |
    | `GEMINI_TIMEOUT_MS` | `8000` |
@@ -63,14 +63,14 @@ Railway gives always-on containers and managed MongoDB/Redis on the same private
    | `MATCH_ID` | `demo` |
    | `NODE_ENV` | `production` |
 
-   Do not set `PORT`. Railway injects it, and the app reads `PORT`.
-4. **Settings → Networking → Generate Domain**. Copy the URL, for example `https://krikbuzz-api.up.railway.app`.
-5. Check it: `curl https://krikbuzz-api.up.railway.app/api/health`.
-6. For 2 API nodes: **Settings → Scale** → set replicas to 2. Both nodes run the simulator; the Redis lock keeps one ball per 3 s.
+   Do not set `PORT`; Render injects it, and the app reads it.
+3. Use the Render URL assigned to the service. The current production URL is `https://krikbuzz-api-xd3v.onrender.com`.
+4. Check it: `curl https://krikbuzz-api-xd3v.onrender.com/api/health`.
 
 Notes:
 - The Dockerfile `CMD` is `node dist/index.js`. It needs no extra start command.
-- MongoDB Atlas needs the caller IP on the allow list. Restrict access to the Railway egress IP or the narrowest available CIDR range.
+- The current free Render instance can spin down after inactivity, adding a cold-start delay.
+- For multiple API instances, configure Redis Pub/Sub and use a Render plan that supports the required instance count.
 - CORS is open (`origin: '*'`), so the Vercel frontend can call the API from any domain.
 
 ---
@@ -82,11 +82,13 @@ Notes:
 
    | Variable | Value |
    | --- | --- |
-   | `NEXT_PUBLIC_API_URL` | `https://krikbuzz-api.up.railway.app` |
-   | `NEXT_PUBLIC_WS_URL` | `wss://krikbuzz-api.up.railway.app` |
+   | `NEXT_PUBLIC_API_URL` | `https://krikbuzz-api-xd3v.onrender.com` |
+   | `NEXT_PUBLIC_WS_URL` | `wss://krikbuzz-api-xd3v.onrender.com` |
+   | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | The same Google OAuth 2.0 Web client ID as the API's `GOOGLE_CLIENT_ID` |
 
 3. Click **Deploy**.
-4. If you change either URL later, **Redeploy** so the new value is compiled into the client bundle.
+4. In Google Cloud Console → **Google Auth Platform → Clients**, open that OAuth 2.0 Web client and add the deployed frontend origin to **Authorized JavaScript origins**. The current production origin is `https://krikbuzz-live-a-live-cricket-match-dun.vercel.app`; preserve localhost and any other active frontend origins.
+5. Redeploy the Vercel app after setting or changing `NEXT_PUBLIC_GOOGLE_CLIENT_ID`; `NEXT_PUBLIC_*` values are compiled into the client bundle. Restart/redeploy the API after setting or changing `GOOGLE_CLIENT_ID`.
 
 Use `https://` for the API URL and `wss://` for the WebSocket URL. Mixed content is blocked by browsers.
 
@@ -94,9 +96,9 @@ Use `https://` for the API URL and `wss://` for the WebSocket URL. Mixed content
 
 ## 4. Other hosts (short notes)
 
-**Render**
-- API: New → Web Service → Docker, root `api`. Add MongoDB Atlas (`MONGODB_URI`) and a Key Value (Redis) instance. Use the Starter plan: free services sleep and add a cold-start delay for the judges.
-- Web: New → Static/Web Service with root `web`.
+**Railway**
+- API: Create a service from this repository with root `api` and `api/Dockerfile`; configure the same environment variables above.
+- Web: Deploy the Next.js app from `web` on Vercel, or use another compatible host.
 
 **Fly.io**
 - `fly launch` inside `api/` (Dockerfile present). Use MongoDB Atlas and Upstash Redis; set the same variables with `fly secrets set`. Set `min_machines_running = 1` and run 2 machines to use the Redis lock. For the web app, build `web/Dockerfile` and set the two `NEXT_PUBLIC_*` build args.

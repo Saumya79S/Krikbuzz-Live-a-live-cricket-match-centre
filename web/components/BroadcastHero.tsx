@@ -29,36 +29,102 @@ const DEFAULT_TEAM_COLOR = {
 
 function StadiumIllustration() {
   return (
-    <svg viewBox="0 0 520 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="520" height="200" fill="#E9DDC8" />
-      <path d="M0 105Q260 12 520 105v35Q260 55 0 140z" fill="#C9B493" />
-      <path d="M0 106Q260 15 520 106M0 118Q260 34 520 118M0 130Q260 52 520 130" fill="none" stroke="#9D8565" strokeWidth="2" opacity=".65" />
-      <path d="M0 148Q260 70 520 148v52H0z" fill="#B69C78" />
-      <ellipse cx="260" cy="176" rx="258" ry="48" fill="#D7C5A7" />
-      <path d="M244 125h32l20 75h-72z" fill="#F2E9D9" />
-      <path d="M235 163h50M239 169h42" stroke="#9D8565" strokeWidth="2" />
-      <path d="M299 137v24m7-24v24m7-24v24" stroke="#7D392E" strokeWidth="3" strokeLinecap="round" />
-      <path d="M294 137h24" stroke="#7D392E" strokeWidth="2" strokeLinecap="round" />
-      <g fill="#26364A">
-        <circle cx="376" cy="74" r="11" />
-        <path d="M366 87q10-6 21 1l8 29-8 7-5-17-1 24h-16l3-23-9 14-8-5 13-25z" />
-        <path d="M370 126h11l-2 34-9 1-4-22-9 22-9-3 12-32z" />
+    <svg
+      viewBox="0 0 680 360"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 h-full w-full"
+      role="img"
+      aria-label="Field map with striped turf, a central cricket pitch, wickets at both ends, a bat, and a ball"
+    >
+      <defs>
+        <linearGradient id="field-grass" x1="0" y1="0" x2="0.9" y2="1">
+          <stop stopColor="#71974f" />
+          <stop offset="1" stopColor="#315b36" />
+        </linearGradient>
+        <linearGradient id="pitch-clay" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#e6c997" />
+          <stop offset=".5" stopColor="#cda66f" />
+          <stop offset="1" stopColor="#a98152" />
+        </linearGradient>
+        <linearGradient id="bat-wood" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#f2d49a" />
+          <stop offset="1" stopColor="#a96f3c" />
+        </linearGradient>
+        <linearGradient id="ball-leather" x1=".2" y1="0" x2=".8" y2="1">
+          <stop stopColor="#f07053" />
+          <stop offset=".55" stopColor="#b8372b" />
+          <stop offset="1" stopColor="#6f211e" />
+        </linearGradient>
+        <pattern id="grass-stripes" width="92" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+          <rect width="46" height="92" fill="#a4bc68" opacity=".19" />
+          <rect x="46" width="46" height="92" fill="#153f2b" opacity=".1" />
+        </pattern>
+        <clipPath id="oval-ground">
+          <ellipse cx="340" cy="204" rx="326" ry="151" />
+        </clipPath>
+        <filter id="field-shadow" x="-30%" y="-30%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#14291c" floodOpacity=".38" />
+        </filter>
+      </defs>
+
+      <rect width="680" height="360" fill="#142d24" />
+      <path d="M0 0h680v89q-170-22-340 0T0 89z" fill="#24372f" />
+      <path d="M0 22q170-18 340 0t340 0M0 40q170-18 340 0t340 0M0 58q170-18 340 0t340 0" fill="none" stroke="#b8a37a" strokeWidth="2" opacity=".32" />
+      <g fill="#d9c49a" opacity=".5">
+        <circle cx="48" cy="18" r="2" /><circle cx="67" cy="30" r="2" /><circle cx="90" cy="14" r="2" /><circle cx="118" cy="33" r="2" />
+        <circle cx="151" cy="18" r="2" /><circle cx="181" cy="32" r="2" /><circle cx="211" cy="14" r="2" /><circle cx="242" cy="29" r="2" />
+        <circle cx="278" cy="17" r="2" /><circle cx="310" cy="32" r="2" /><circle cx="344" cy="15" r="2" /><circle cx="375" cy="31" r="2" />
+        <circle cx="410" cy="17" r="2" /><circle cx="444" cy="32" r="2" /><circle cx="477" cy="15" r="2" /><circle cx="512" cy="30" r="2" />
+        <circle cx="548" cy="17" r="2" /><circle cx="583" cy="32" r="2" /><circle cx="619" cy="15" r="2" /><circle cx="650" cy="30" r="2" />
       </g>
-      <path d="M365 95l-26-17m35 18 22-23" fill="none" stroke="#26364A" strokeWidth="7" strokeLinecap="round" />
-      <path d="M393 73l25-26" stroke="#8A5439" strokeWidth="7" strokeLinecap="round" />
-      <path d="M407 60q-22-24-49-25" fill="none" stroke="#BA4B30" strokeWidth="2" strokeDasharray="5 6" opacity=".8" />
-      <circle cx="350" cy="34" r="5" fill="#BA4B30" />
-      <path d="M69 110V38m-13 8h26m-26 8h26m-26 8h26" stroke="#746B5E" strokeWidth="3" strokeLinecap="round" />
-      <path d="M451 108V31m-13 8h26m-26 8h26m-26 8h26" stroke="#746B5E" strokeWidth="3" strokeLinecap="round" />
-      <g fill="#FFF6DD">
-        <circle cx="57" cy="36" r="3" /><circle cx="68" cy="34" r="3" /><circle cx="79" cy="36" r="3" />
-        <circle cx="439" cy="29" r="3" /><circle cx="451" cy="27" r="3" /><circle cx="463" cy="29" r="3" />
+      <path d="M22 78q318-47 636 0" fill="none" stroke="#e6d4ae" strokeWidth="5" opacity=".42" />
+
+      <g clipPath="url(#oval-ground)">
+        <rect x="14" y="53" width="652" height="302" fill="url(#field-grass)" />
+        <rect x="14" y="53" width="652" height="302" fill="url(#grass-stripes)" />
+        <path d="M78 359 203 52M224 359 349 52M370 359 495 52M516 359 641 52" stroke="#d3df9d" strokeWidth="1" opacity=".13" />
+        <ellipse cx="340" cy="204" rx="259" ry="112" fill="none" stroke="#f1edda" strokeWidth="2" opacity=".68" />
+        <ellipse cx="340" cy="204" rx="172" ry="73" fill="none" stroke="#f1edda" strokeWidth="1.5" strokeDasharray="5 7" opacity=".36" />
+        <path d="M42 201q298-118 596 0M42 209q298 118 596 0" fill="none" stroke="#f1edda" strokeWidth="1" opacity=".22" />
+
+        <path d="M183 260 432 96l76 33-250 176z" fill="#694d32" opacity=".38" transform="translate(0 5)" filter="url(#field-shadow)" />
+        <path d="M183 260 432 96l76 33-250 176z" fill="url(#pitch-clay)" stroke="#f3dfb7" strokeWidth="1.5" />
+        <path d="M195 260 436 101m-26 218 242-159" fill="none" stroke="#f1d7a7" strokeWidth="1" opacity=".45" />
+        <g fill="none" stroke="#fff7df" strokeWidth="2.2" strokeLinecap="round" opacity=".96">
+          <path d="m195 259 29 15 16-10m-45-5 12 21m-12-21 21-14" />
+          <path d="m432 96 31 13 17-11m-48-2 13 22m-13-22 22-15" />
+          <path d="m203 254 29 16m208-176 31 15" strokeWidth="1.4" />
+        </g>
+
+        <g filter="url(#field-shadow)" strokeLinecap="round">
+          <path d="m211 251 1-24m7 28 1-24m7 28 1-24" stroke="#f4d39a" strokeWidth="4" />
+          <path d="m210 227 12 3m-12 3 12 3" stroke="#fff0c8" strokeWidth="2" />
+          <path d="m452 113 1-22m7 25 1-22m7 25 1-22" stroke="#f4d39a" strokeWidth="3.5" />
+          <path d="m451 91 12 3m-12 3 12 3" stroke="#fff0c8" strokeWidth="1.8" />
+        </g>
+
+        <g transform="translate(270 225) rotate(-34) scale(.65)" filter="url(#field-shadow)">
+          <rect x="-4" y="-51" width="8" height="29" rx="3" fill="#8a5938" />
+          <path d="M-4-25Q-13-19-13 5v32q13 9 26 0V5q0-24-9-30z" fill="url(#bat-wood)" stroke="#f6e0b4" strokeWidth="1.5" />
+          <path d="M0-22v59" stroke="#986945" strokeWidth="1.2" opacity=".65" />
+          <path d="M-8 27q8 4 16 0" stroke="#855337" strokeWidth="1" opacity=".65" />
+        </g>
+        <g transform="translate(248 236)" filter="url(#field-shadow)">
+          <circle r="9" fill="url(#ball-leather)" stroke="#f3a38a" strokeWidth="1" />
+          <path d="M-5-7q8 7 10 14M-9-2q7 2 13 8" fill="none" stroke="#f4d7c2" strokeWidth="1" opacity=".9" />
+          <circle cx="-3" cy="-4" r="2" fill="#fff" opacity=".28" />
+        </g>
+
+        <g fill="#f4e7c8" stroke="#25482f" strokeWidth="3">
+          <circle cx="147" cy="153" r="6" /><circle cx="263" cy="119" r="6" /><circle cx="364" cy="148" r="6" />
+          <circle cx="517" cy="185" r="6" /><circle cx="429" cy="238" r="6" /><circle cx="316" cy="246" r="6" />
+        </g>
+        <g fill="#f8f2df" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="700" letterSpacing=".5">
+          <text x="120" y="147">SLIP</text><text x="235" y="111">COVER</text><text x="369" y="143">MID-OFF</text>
+          <text x="525" y="189">MID-ON</text><text x="437" y="252">SQUARE LEG</text><text x="277" y="260">LONG-ON</text>
+        </g>
       </g>
-      <g fill="#7D392E" opacity=".55">
-        <circle cx="110" cy="99" r="2" /><circle cx="132" cy="92" r="2" /><circle cx="154" cy="85" r="2" />
-        <circle cx="176" cy="79" r="2" /><circle cx="198" cy="73" r="2" /><circle cx="220" cy="68" r="2" />
-        <circle cx="242" cy="65" r="2" /><circle cx="264" cy="64" r="2" /><circle cx="286" cy="66" r="2" />
-      </g>
+      <ellipse cx="340" cy="204" rx="326" ry="151" fill="none" stroke="#d4c59d" strokeWidth="2" opacity=".72" />
     </svg>
   );
 }
@@ -288,19 +354,23 @@ export function BroadcastHero({
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-turf/50 to-transparent" aria-hidden="true" />
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-crimson">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson" /> Live now
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson" /> Pitch &amp; field map
             </span>
             <span className="text-[10px] text-muted tnum">{summary ? `${summary.overs} overs` : 'waiting'}</span>
           </div>
 
-          <div className="relative mt-3 h-32 overflow-hidden rounded-lg border border-ink/10">
+          <div className="relative mt-3 h-44 overflow-hidden rounded-xl border border-ink/15 shadow-[0_14px_34px_-20px_rgba(0,0,0,0.8)] sm:h-52 lg:h-56">
             <StadiumIllustration />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1F2A38]/70 via-transparent to-[#1F2A38]/10" />
-            <span className="absolute left-2.5 top-2.5 rounded-sm bg-[#1F2A38]/85 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFF9EF]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10271e]/70 via-transparent to-[#10271e]/20" />
+            <span className="absolute left-2.5 top-2.5 rounded-sm border border-white/20 bg-[#10271e]/80 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFF9EF] backdrop-blur">
               {home?.code ?? 'IND'} <span className="text-[#F2C36B]">vs</span> {away?.code ?? 'AUS'}
             </span>
-            <span className="absolute bottom-2.5 left-2.5 max-w-[90%] truncate text-[10px] font-semibold text-white drop-shadow">
+            <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-sm bg-[#10271e]/80 px-2 py-1 text-[10px] font-semibold text-white drop-shadow backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#d9bd7c]" />
               {match?.venue ?? 'Wankhede Stadium, Mumbai'}
+            </span>
+            <span className="absolute bottom-2.5 right-2.5 rounded-sm border border-white/20 bg-[#10271e]/75 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur">
+              22 yards · Field map
             </span>
           </div>
 

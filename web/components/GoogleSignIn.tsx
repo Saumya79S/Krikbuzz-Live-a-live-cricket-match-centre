@@ -1,14 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { AlertCircle } from 'lucide-react';
+
+type GoogleCallbacks = {
+  onCredential: (credential: string) => void;
+  onError: (message: string) => void;
+};
+
+let initializedClientId: string | null = null;
+let activeCallbacks: MutableRefObject<GoogleCallbacks> | null = null;
 
 declare global {
   interface Window {
     google?: {
       accounts: {
         id: {
-          initialize: (config: { client_id: string; callback: (response: { credential?: string }) => void }) => void;
+          initialize: (config: {
+            client_id: string;
+            use_fedcm_for_button?: boolean;
+            callback: (response: { credential?: string }) => void;
+          }) => void;
           renderButton: (parent: HTMLElement, options: Record<string, unknown>) => void;
         };
       };
@@ -28,8 +40,18 @@ export function GoogleSignIn({
   onError: (message: string) => void;
 }) {
   const holder = useRef<HTMLDivElement | null>(null);
+  const callbacks = useRef({ onCredential, onError });
+  callbacks.current = { onCredential, onError };
   const [scriptReady, setScriptReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const buttonRendered = useRef(false);
+
+  useEffect(() => {
+    activeCallbacks = callbacks;
+    return () => {
+      if (activeCallbacks === callbacks) activeCallbacks = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!CLIENT_ID) return;
@@ -58,13 +80,19 @@ export function GoogleSignIn({
 
   useEffect(() => {
     if (!scriptReady || !CLIENT_ID || !holder.current || !window.google?.accounts?.id) return;
-    window.google.accounts.id.initialize({
-      client_id: CLIENT_ID,
-      callback: (response) => {
-        if (response.credential) onCredential(response.credential);
-        else onError('Google did not return a credential. Try again.');
-      },
-    });
+    if (initializedClientId !== CLIENT_ID) {
+      window.google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        use_fedcm_for_button: false,
+        callback: (response) => {
+          const handlers = activeCallbacks?.current;
+          if (response.credential) handlers?.onCredential(response.credential);
+          else handlers?.onError('Google did not return a credential. Try again.');
+        },
+      });
+      initializedClientId = CLIENT_ID;
+    }
+    if (buttonRendered.current) return;
     window.google.accounts.id.renderButton(holder.current, {
       theme: 'outline',
       size: 'large',
@@ -72,7 +100,8 @@ export function GoogleSignIn({
       text: 'continue_with',
       shape: 'pill',
     });
-  }, [scriptReady, onCredential, onError]);
+    buttonRendered.current = true;
+  }, [scriptReady]);
 
   if (!CLIENT_ID || failed) {
     return (

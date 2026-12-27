@@ -4,8 +4,8 @@
   "description": "Live cricket scores, AI commentary, predictions, fan chat and Ask the Match.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090D16",
-  "theme_color": "#090D16",
+  "background_color": "#F7F4EB",
+  "theme_color": "#F7F4EB",
   "orientation": "portrait-primary",
   "icons": [
     {

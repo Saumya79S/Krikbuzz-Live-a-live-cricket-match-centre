@@ -67,7 +67,7 @@ export function LiveTab({ scorecard, balls, predictions, predictionLock, isLogge
             <p className="text-xs text-muted">The live feed starts as soon as play begins.</p>
           </div>
         ) : (
-          <ol className="max-h-[560px] divide-y divide-white/[0.04] overflow-y-auto scrollbar-thin" aria-live="polite" aria-relevant="additions">
+          <ol className="max-h-[560px] space-y-2 overflow-y-auto p-3 scrollbar-thin sm:p-4" aria-live="polite" aria-relevant="additions">
             {feed.map((ball) => {
               const isLatest = celebration?.ball.seq === ball.seq;
               return (
@@ -76,18 +76,30 @@ export function LiveTab({ scorecard, balls, predictions, predictionLock, isLogge
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className={`flex gap-3 px-4 py-3 ${isLatest ? 'bg-white/[0.03]' : ''}`}
+                  className={`flex gap-3 rounded-xl border px-3 py-3 transition-colors sm:gap-4 ${
+                    isLatest
+                      ? 'border-turf/30 bg-turf/[0.06] shadow-[0_8px_24px_-20px_rgb(var(--turf))]'
+                      : 'border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.04]'
+                  }`}
                 >
-                  <div className="flex w-10 shrink-0 flex-col items-center gap-1">
-                    <span className={`pill-ball ${ballTone(ball)}`}>{ballLabel(ball)}</span>
-                    <span className="text-[10px] text-muted tnum">{ball.over}.{ball.ballInOver}</span>
+                  <div className="flex w-11 shrink-0 flex-col items-center gap-1.5">
+                    <span className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border font-bold shadow-sm ${ballTone(ball)}`}>
+                      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full opacity-35" aria-hidden="true">
+                        <path d="M12 3C28 10 31 27 16 37M7 8C22 14 25 27 12 33" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                      </svg>
+                      <span className="relative z-10 text-[11px] leading-none tnum">{ballLabel(ball)}</span>
+                    </span>
+                    <span className="text-[10px] font-semibold text-muted tnum">{ball.over}.{ball.ballInOver}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                      <p className={`text-sm font-medium ${ball.isWicket ? 'text-crimson' : ball.runs >= 4 ? 'text-gold' : 'text-ink'}`}>
+                      <p className={`text-sm font-semibold ${ball.isWicket ? 'text-crimson' : ball.runs >= 4 ? 'text-gold' : 'text-ink'}`}>
                         {describe(ball)}
                       </p>
-                      <span className="text-[10px] text-muted tnum">{clock(ball.timestamp)}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] text-muted tnum">
+                        {isLatest && <span className="font-bold uppercase tracking-wider text-turf">Latest</span>}
+                        {clock(ball.timestamp)}
+                      </span>
                     </div>
                     {ball.commentary ? (
                       <p className="mt-1 text-sm leading-snug text-muted">{ball.commentary}</p>
@@ -98,8 +110,8 @@ export function LiveTab({ scorecard, balls, predictions, predictionLock, isLogge
                         <span className="h-1.5 w-16 animate-pulse rounded bg-white/[0.05]" />
                       </div>
                     )}
-                    <p className="mt-1 text-[10px] text-muted tnum">
-                      {ball.scoreboard.runs}/{ball.scoreboard.wickets} · {ball.scoreboard.overs} ov
+                    <p className="mt-2 inline-flex items-center rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[10px] font-semibold text-muted tnum">
+                      {ball.scoreboard.runs}/{ball.scoreboard.wickets}<span className="mx-1.5 text-muted/50">·</span>{ball.scoreboard.overs} ov
                     </p>
                   </div>
                 </motion.li>

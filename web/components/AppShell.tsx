@@ -29,6 +29,7 @@ import { MatchTicker } from './MatchTicker';
 import { Sidebar } from './Sidebar';
 import { SiteFooter } from './SiteFooter';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { BrandMark } from './BrandMark';
 
 const SIDEBAR_KEY = 'kb:sidebar-collapsed';
 const NOTIFY_KEY = 'kb:notify:wickets';
@@ -224,7 +225,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
 
             <Link href="/" className="flex items-center gap-2 lg:hidden">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-turf to-turf/60 text-sm font-black text-obsidian shadow-glow">K</span>
+              <BrandMark className="h-8 w-8" />
               <span className="hidden font-display text-sm font-black tracking-tight sm:block">
                 KRIKBUZZ <span className="text-turf">LIVE</span>
               </span>

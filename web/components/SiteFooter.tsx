@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Radio, Sparkles } from 'lucide-react';
 import { useConnection } from '@/lib/useConnection';
+import { BrandMark } from './BrandMark';
 
 const COLUMNS = [
   {
@@ -44,9 +45,7 @@ export function SiteFooter() {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-turf to-turf/60 text-sm font-black text-obsidian shadow-glow">
-                K
-              </span>
+              <BrandMark className="h-10 w-10" />
               <span className="font-display text-base font-black tracking-tight">
                 KRIKBUZZ <span className="text-turf">LIVE</span>
               </span>

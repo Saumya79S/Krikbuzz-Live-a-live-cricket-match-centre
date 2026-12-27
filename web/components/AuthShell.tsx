@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { MessagesSquare, Radio, Sparkles, Trophy } from 'lucide-react';
+import { BrandMark } from './BrandMark';
 
 const FEATURES = [
   { icon: Radio, title: 'Ball-by-ball broadcast', text: 'Every delivery lands in the match centre in about three seconds.' },
@@ -37,9 +38,7 @@ export function AuthShell({
 
         <div className="relative">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-turf to-turf/55 text-base font-black text-obsidian shadow-glow">
-              K
-            </span>
+            <BrandMark className="h-10 w-10" />
             <span className="font-display text-base font-black tracking-tight">
               KRIKBUZZ <span className="text-turf">LIVE</span>
             </span>
@@ -78,7 +77,7 @@ export function AuthShell({
       <section className="mx-auto w-full min-w-0 max-w-md lg:max-w-none">
         <div className="glass glass-edge p-5 sm:p-6">
           <Link href="/" className="mb-4 inline-flex items-center gap-2 lg:hidden">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-turf to-turf/55 text-sm font-black text-obsidian">K</span>
+            <BrandMark className="h-8 w-8" />
             <span className="font-display text-sm font-black tracking-tight">
               KRIKBUZZ <span className="text-turf">LIVE</span>
             </span>
